@@ -16,12 +16,18 @@ ENTRY = (
 
 
 def build_entry() -> str:
-    return ENTRY
+    """Assemble the excuse from its two honest halves."""
+    confession = "I missed it because I kept polishing the first slide"
+    reason = "to avoid admitting the data underneath still scared me."
+    return f"{confession} {reason}"
 
 
 def check_entry(entry: str) -> None:
-    assert "\n" not in entry
-    assert 0 < len(entry) <= MAX_CHARS
+    """Enforce the gate and the honesty requirement."""
+    assert "\n" not in entry, "entry must be one line"
+    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
+    assert entry.strip(), "entry must not be blank"
+    assert "scared me" in entry, "the honest admission must stay"
 
 
 def main() -> None:
